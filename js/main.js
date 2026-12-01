@@ -111,23 +111,40 @@ async function buildGalleries() {
     section.innerHTML = `<h2 class="section-title">${label(folder)}</h2>${note}<div class="gallery"></div>`;
     const gallery = section.querySelector('.gallery');
     renderGallery(gallery, shown, folder);
-    if (all.length > shown.length) gallery.appendChild(moreTile(folder, all, shown));
+    if (all.length > shown.length) {
+      const preview = all.find((p) => !shown.includes(p));
+      const more = navTile(`genre.html?g=${folder}`, preview, 'View all', `${all.length} photos &rarr;`,
+        `View all ${all.length} ${label(folder)} photos`);
+      more.addEventListener('click', () => sessionStorage.setItem('homeScroll', String(scrollY))); // resume point
+      gallery.appendChild(more);
+    }
     main.appendChild(section);
   }
+  restoreScroll();
   watchSections();
 }
 
-// Last tile in a homepage gallery: a dimmed preview of a photo not shown yet, linking to the full genre page.
-function moreTile(folder, all, shown) {
+// Coming back from a genre page: return to the exact spot the visitor left, else to the #section in the URL.
+// Needed because the galleries are built after the page loads, so the browser cannot jump there itself.
+function restoreScroll() {
+  const saved = sessionStorage.getItem('homeScroll');
+  sessionStorage.removeItem('homeScroll');
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  if (saved !== null && target) scrollTo({ top: Number(saved), behavior: 'instant' });
+  else if (target) target.scrollIntoView({ behavior: 'instant' });
+}
+
+// Square link tile at the end of a gallery, over a dimmed preview photo:
+// "View all" on the homepage, "Back to portfolio" on a genre page.
+function navTile(href, preview, title, sub, aria) {
   const a = document.createElement('a');
   a.className = 'tile more-tile';
-  a.href = `genre.html?g=${folder}`;
+  a.href = href;
   a.style.setProperty('--r', '1');
   a.style.setProperty('--ar', '1 / 1');
-  const preview = all.find((p) => !shown.includes(p));
   a.innerHTML = `<img src="${preview.src.replace(/^images\//, 'images/thumbs/')}" alt="" loading="lazy" decoding="async">`
-    + `<span class="more-label"><strong>View all</strong>${all.length} photos &rarr;</span>`;
-  a.setAttribute('aria-label', `View all ${all.length} ${label(folder)} photos`);
+    + `<span class="more-label"><strong>${title}</strong>${sub}</span>`;
+  a.setAttribute('aria-label', aria);
   return a;
 }
 
@@ -151,6 +168,9 @@ async function buildGenrePage() {
   canonical.href = new URL(`genre.html?g=${folder}`, canonical.href).href;
   document.querySelectorAll('#section-nav a').forEach((a) => a.classList.toggle('active', a.dataset.section === folder));
   renderGallery(box, list, folder);
+  const preview = list.find((p) => p.featured) || list[0];
+  box.appendChild(navTile(`index.html#${folder}`, preview, 'Back to portfolio', '&larr; where you left off',
+    'Back to the portfolio, where you left off'));
 }
 
 function tile(p, folder, list, index) {
