@@ -94,4 +94,4 @@ Everything collected for the portfolio site. Source: my answers + `mtech_resume.
 - Tagline / one-liner (draft below, not confirmed)
 
 ## Draft tagline (not confirmed)
-- "Photographer and product designer from Gwalior, now in Hyderabad. I shoot whatever catches my eye: people, events, places and the tiny things in between."
+- "Photographer and product designer based in Hyderabad. I shoot whatever catches my eye: people, events, places and the tiny things in between."
