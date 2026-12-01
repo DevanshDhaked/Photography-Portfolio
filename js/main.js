@@ -98,7 +98,9 @@ function tile(p, folder, list, index) {
   a.style.setProperty('--r', r.toFixed(4));
   a.style.setProperty('--ar', `${p.width} / ${p.height}`);
   const img = document.createElement('img');
-  img.src = p.src;
+  // Gallery shows the small preview (made by tools/make_thumbs.py); falls back to the full image if missing.
+  img.src = p.src.replace(/^images\//, 'images/thumbs/');
+  img.addEventListener('error', () => { if (img.src !== new URL(p.src, location.href).href) img.src = p.src; }, { once: true });
   img.width = p.width;
   img.height = p.height;
   img.loading = 'lazy';

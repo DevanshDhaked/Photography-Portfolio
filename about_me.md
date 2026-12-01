@@ -4,6 +4,7 @@ Everything collected for the portfolio site. Source: my answers + `mtech_resume.
 
 ## Identity
 - **Display name:** Devansh Singh
+- **Phone (shown on site):** +91 73547 53550 (from resume; I typed +91 77354753550, which has an extra digit)
 - **Studio / brand:** none, just my name
 
 ## What I shoot
