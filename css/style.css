@@ -98,6 +98,13 @@ main { padding: calc(var(--topbar) + 24px) 16px 48px; }
 .tile img { width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: cover; opacity: 0; transition: opacity .4s ease; }
 .tile img.loaded { opacity: 1; }
 .status { color: var(--muted); }
+.view-all { margin: 12px 0 0; font-size: .88rem; }
+.view-all a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+.view-all a:hover, .view-all a:focus-visible { color: var(--accent); }
+.genre-head { margin-bottom: 22px; }
+.genre-head h1 { font-size: 1.9rem; margin: 6px 0 4px; }
+.genre-head .muted { color: var(--muted); font-size: .9rem; margin: 0; }
+.back-link { font-size: .88rem; color: var(--muted); }
 
 /* ---------- Lightbox ---------- */
 .lightbox {

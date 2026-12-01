@@ -1,5 +1,7 @@
-// Builds the sidebar section links, the galleries (index.html) and the lightbox from images/photos.json.
+// Builds the sidebar section links, the galleries (index.html, genre.html) and the lightbox from images/photos.json.
 // Removing an entry from images/photos.json removes that photo from the site. Photos keep their order in that file.
+// The homepage shows only photos with "featured": true (or the whole genre if none are marked);
+// genre.html?g=<folder> shows every photo of that genre.
 
 const SECTIONS = [
   'portrait-photography',
@@ -67,41 +69,74 @@ if (toTop) {
   });
 }
 
-/* ---------- Galleries (index only) ---------- */
+/* ---------- Galleries ---------- */
 if (isIndex) buildGalleries();
+if (document.body.dataset.page === 'genre') buildGenrePage();
+
+// Loads photos.json grouped by folder, or shows an error in `box` and returns null.
+async function loadPhotos(box) {
+  try {
+    const photos = await (await fetch('images/photos.json')).json();
+    const bySection = {};
+    for (const p of photos) (bySection[p.src.split('/')[1]] ||= []).push(p);
+    return bySection;
+  } catch (err) {
+    box.innerHTML = '<p class="status">Photos could not be loaded. Please refresh the page.</p>';
+    console.error(err);
+    return null;
+  }
+}
+
+// Fills `gallery` with tiles; the lightbox steps through exactly this list.
+function renderGallery(gallery, list, folder) {
+  list.forEach((p, i) => gallery.appendChild(tile(p, folder, list, i)));
+}
 
 async function buildGalleries() {
   const main = document.getElementById('galleries');
-  let photos;
-  try {
-    photos = await (await fetch('images/photos.json')).json();
-  } catch (err) {
-    main.innerHTML = '<p class="status">Photos could not be loaded. Please refresh the page.</p>';
-    console.error(err);
-    return;
-  }
-
-  const bySection = {};
-  for (const p of photos) {
-    const folder = p.src.split('/')[1];
-    (bySection[folder] ||= []).push(p);
-  }
+  const bySection = await loadPhotos(main);
+  if (!bySection) return;
   // Folders not listed in SECTIONS (except personal-pic) still show, at the end, so no photo is ever hidden.
   const order = [...SECTIONS, ...Object.keys(bySection).filter((f) => !SECTIONS.includes(f) && f !== 'personal-pic')];
 
   for (const folder of order) {
-    const list = bySection[folder];
-    if (!list) continue;
+    const all = bySection[folder];
+    if (!all) continue;
+    const featured = all.filter((p) => p.featured);
+    const shown = featured.length ? featured : all;
     const section = document.createElement('section');
     section.className = 'gallery-section';
     section.id = folder;
     const note = NOTES[folder] ? `<p class="section-note">${NOTES[folder]}</p>` : '';
-    section.innerHTML = `<h2 class="section-title">${label(folder)}</h2>${note}<div class="gallery"></div>`;
-    const gallery = section.querySelector('.gallery');
-    list.forEach((p, i) => gallery.appendChild(tile(p, folder, list, i)));
+    const more = all.length > shown.length
+      ? `<p class="view-all"><a href="genre.html?g=${folder}">View all (${all.length} photos) &rarr;</a></p>` : '';
+    section.innerHTML = `<h2 class="section-title">${label(folder)}</h2>${note}<div class="gallery"></div>${more}`;
+    renderGallery(section.querySelector('.gallery'), shown, folder);
     main.appendChild(section);
   }
   watchSections();
+}
+
+async function buildGenrePage() {
+  const box = document.getElementById('genre-gallery');
+  const bySection = await loadPhotos(box);
+  if (!bySection) return;
+  const folder = new URLSearchParams(location.search).get('g');
+  const list = folder !== 'personal-pic' && bySection[folder];
+  if (!list) {
+    box.innerHTML = '<p class="status">This gallery does not exist. <a href="index.html">Back to the portfolio</a>.</p>';
+    return;
+  }
+  const name = label(folder);
+  document.title = `${name} | Devansh Singh | Photography`;
+  document.getElementById('genre-title').textContent = name;
+  document.getElementById('genre-count').textContent = `${list.length} photos`;
+  document.getElementById('genre-note').textContent = NOTES[folder] || '';
+  document.querySelector('.back-link').href = `index.html#${folder}`;
+  const canonical = document.querySelector('link[rel=canonical]');
+  canonical.href = new URL(`genre.html?g=${folder}`, canonical.href).href;
+  document.querySelectorAll('#section-nav a').forEach((a) => a.classList.toggle('active', a.dataset.section === folder));
+  renderGallery(box, list, folder);
 }
 
 function tile(p, folder, list, index) {

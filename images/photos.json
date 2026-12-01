@@ -10,7 +10,8 @@
   "focal": "18mm",
   "aperture": "f/4",
   "shutter": "1/30s",
-  "iso": 400
+  "iso": 400,
+  "featured": true
  },
  {
   "src": "images/event-photography/img-1659.webp",
@@ -23,7 +24,8 @@
   "focal": "135mm",
   "aperture": "f/6.3",
   "shutter": "1/200s",
-  "iso": 1000
+  "iso": 1000,
+  "featured": true
  },
  {
   "src": "images/event-photography/img-2138-3.webp",
@@ -36,7 +38,8 @@
   "focal": "135mm",
   "aperture": "f/5.6",
   "shutter": "1/200s",
-  "iso": 800
+  "iso": 800,
+  "featured": true
  },
  {
   "src": "images/event-photography/img-7323-pano.webp",
@@ -49,7 +52,8 @@
   "focal": "18mm",
   "aperture": "f/3.5",
   "shutter": "1/125s",
-  "iso": 5000
+  "iso": 5000,
+  "featured": true
  },
  {
   "src": "images/event-photography/img-7366.webp",
@@ -62,7 +66,8 @@
   "focal": "135mm",
   "aperture": "f/5.6",
   "shutter": "1/100s",
-  "iso": 400
+  "iso": 400,
+  "featured": true
  },
  {
   "src": "images/event-photography/img-7380.webp",
@@ -75,7 +80,8 @@
   "focal": "35mm",
   "aperture": "f/4.5",
   "shutter": "1/30s",
-  "iso": 6400
+  "iso": 6400,
+  "featured": true
  },
  {
   "src": "images/event-photography/img-8213.webp",
@@ -88,7 +94,8 @@
   "focal": "29mm",
   "aperture": "f/4",
   "shutter": "1/40s",
-  "iso": 6400
+  "iso": 6400,
+  "featured": true
  },
  {
   "src": "images/film-scans/img-6482.webp",
@@ -101,7 +108,8 @@
   "focal": "135mm",
   "aperture": "f/5.6",
   "shutter": "1/50s",
-  "iso": 400
+  "iso": 400,
+  "featured": true
  },
  {
   "src": "images/film-scans/img-6486.webp",
@@ -114,7 +122,8 @@
   "focal": "135mm",
   "aperture": "f/5.6",
   "shutter": "1/50s",
-  "iso": 800
+  "iso": 800,
+  "featured": true
  },
  {
   "src": "images/film-scans/img-6487.webp",
@@ -127,7 +136,8 @@
   "focal": "135mm",
   "aperture": "f/5.6",
   "shutter": "1/50s",
-  "iso": 800
+  "iso": 800,
+  "featured": true
  },
  {
   "src": "images/film-scans/img-6488.webp",
@@ -140,7 +150,8 @@
   "focal": "135mm",
   "aperture": "f/5.6",
   "shutter": "1/50s",
-  "iso": 800
+  "iso": 800,
+  "featured": true
  },
  {
   "src": "images/film-scans/img-6489.webp",
@@ -153,7 +164,8 @@
   "focal": "135mm",
   "aperture": "f/5.6",
   "shutter": "1/50s",
-  "iso": 800
+  "iso": 800,
+  "featured": true
  },
  {
   "src": "images/landscape-photography/dsc02400.webp",
@@ -166,7 +178,8 @@
   "focal": "23mm",
   "aperture": "f/5.6",
   "shutter": "1/100s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/landscape-photography/dsc02424.webp",
@@ -218,7 +231,8 @@
   "focal": "18mm",
   "aperture": "f/8",
   "shutter": "1/160s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/landscape-photography/img-2753.webp",
@@ -283,7 +297,8 @@
   "focal": "135mm",
   "aperture": "f/5.6",
   "shutter": "1/2500s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/landscape-photography/img-6271-hdr.webp",
@@ -309,7 +324,8 @@
   "focal": "107mm",
   "aperture": "f/5.6",
   "shutter": "1/800s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/landscape-photography/img-6473.webp",
@@ -322,7 +338,8 @@
   "focal": "35mm",
   "aperture": "f/5.6",
   "shutter": "1/60s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/landscape-photography/img-7566.webp",
@@ -348,7 +365,8 @@
   "focal": "72mm",
   "aperture": "f/9",
   "shutter": "1/320s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/landscape-photography/img-7843.webp",
@@ -361,7 +379,8 @@
   "focal": "50mm",
   "aperture": "f/11",
   "shutter": "1/320s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/landscape-photography/img-7847.webp",
@@ -374,7 +393,8 @@
   "focal": "18mm",
   "aperture": "f/8",
   "shutter": "1/200s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/landscape-photography/img-7859.webp",
@@ -478,7 +498,8 @@
   "focal": "135mm",
   "aperture": "f/5.6",
   "shutter": "1/1250s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/macro-photography/img-6576-2.webp",
@@ -504,7 +525,8 @@
   "focal": null,
   "aperture": null,
   "shutter": "1/500s",
-  "iso": 3200
+  "iso": 3200,
+  "featured": true
  },
  {
   "src": "images/macro-photography/img-6583-2.webp",
@@ -517,7 +539,8 @@
   "focal": null,
   "aperture": null,
   "shutter": "1/60s",
-  "iso": 5000
+  "iso": 5000,
+  "featured": true
  },
  {
   "src": "images/macro-photography/img-6673.webp",
@@ -543,7 +566,8 @@
   "focal": null,
   "aperture": null,
   "shutter": "1/250s",
-  "iso": 3200
+  "iso": 3200,
+  "featured": true
  },
  {
   "src": "images/macro-photography/img-6854.webp",
@@ -569,7 +593,8 @@
   "focal": null,
   "aperture": null,
   "shutter": "1/60s",
-  "iso": 1600
+  "iso": 1600,
+  "featured": true
  },
  {
   "src": "images/macro-photography/img-6885.webp",
@@ -595,7 +620,8 @@
   "focal": null,
   "aperture": null,
   "shutter": "1/60s",
-  "iso": 1600
+  "iso": 1600,
+  "featured": true
  },
  {
   "src": "images/macro-photography/img-6938.webp",
@@ -634,7 +660,8 @@
   "focal": null,
   "aperture": null,
   "shutter": "1/60s",
-  "iso": 1600
+  "iso": 1600,
+  "featured": true
  },
  {
   "src": "images/macro-photography/img-7012.webp",
@@ -699,7 +726,8 @@
   "focal": null,
   "aperture": null,
   "shutter": "1/60s",
-  "iso": 1600
+  "iso": 1600,
+  "featured": true
  },
  {
   "src": "images/nature-and-wildlife/img-0212.webp",
@@ -712,7 +740,8 @@
   "focal": "135mm",
   "aperture": "f/8",
   "shutter": "1/400s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/nature-and-wildlife/img-0213.webp",
@@ -764,7 +793,8 @@
   "focal": "135mm",
   "aperture": "f/7.1",
   "shutter": "1/320s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/nature-and-wildlife/img-0359.webp",
@@ -803,7 +833,8 @@
   "focal": "135mm",
   "aperture": "f/8",
   "shutter": "1/400s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/nature-and-wildlife/img-0377.webp",
@@ -829,7 +860,8 @@
   "focal": "135mm",
   "aperture": "f/8",
   "shutter": "1/400s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/nature-and-wildlife/img-0386.webp",
@@ -842,7 +874,8 @@
   "focal": "135mm",
   "aperture": "f/5.6",
   "shutter": "1/200s",
-  "iso": 160
+  "iso": 160,
+  "featured": true
  },
  {
   "src": "images/nature-and-wildlife/img-0390.webp",
@@ -868,7 +901,8 @@
   "focal": "85mm",
   "aperture": "f/5.6",
   "shutter": "1/100s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/nature-and-wildlife/img-1374.webp",
@@ -894,7 +928,8 @@
   "focal": "135mm",
   "aperture": "f/6.3",
   "shutter": "1/200s",
-  "iso": 1250
+  "iso": 1250,
+  "featured": true
  },
  {
   "src": "images/nature-and-wildlife/img-6475.webp",
@@ -907,7 +942,8 @@
   "focal": "35mm",
   "aperture": "f/5.6",
   "shutter": "1/30s",
-  "iso": 800
+  "iso": 800,
+  "featured": true
  },
  {
   "src": "images/night-photography/dsc00724.webp",
@@ -933,7 +969,8 @@
   "focal": "40mm",
   "aperture": "f/5.6",
   "shutter": "1/30s",
-  "iso": 800
+  "iso": 800,
+  "featured": true
  },
  {
   "src": "images/night-photography/dsc00727.webp",
@@ -946,7 +983,8 @@
   "focal": "32mm",
   "aperture": "f/5",
   "shutter": "1/30s",
-  "iso": 800
+  "iso": 800,
+  "featured": true
  },
  {
   "src": "images/night-photography/img-1325-enhanced-nr.webp",
@@ -959,7 +997,8 @@
   "focal": "50mm",
   "aperture": "f/1.8",
   "shutter": "1/30s",
-  "iso": 400
+  "iso": 400,
+  "featured": true
  },
  {
   "src": "images/night-photography/img-4448.webp",
@@ -972,7 +1011,8 @@
   "focal": "50mm",
   "aperture": "f/1.8",
   "shutter": "1/60s",
-  "iso": 800
+  "iso": 800,
+  "featured": true
  },
  {
   "src": "images/night-photography/img-4534.webp",
@@ -985,7 +1025,8 @@
   "focal": "135mm",
   "aperture": "f/5.6",
   "shutter": "1/100s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/night-photography/img-7719.webp",
@@ -998,7 +1039,8 @@
   "focal": "50mm",
   "aperture": "f/4",
   "shutter": "1/80s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/night-photography/img-7722-hdr.webp",
@@ -1024,7 +1066,8 @@
   "focal": "135mm",
   "aperture": "f/5.6",
   "shutter": "1/100s",
-  "iso": 200
+  "iso": 200,
+  "featured": true
  },
  {
   "src": "images/personal-pic/img-1228-enhanced-nr-3.webp",
@@ -1128,7 +1171,8 @@
   "focal": "50mm",
   "aperture": "f/5.6",
   "shutter": "1/160s",
-  "iso": 1250
+  "iso": 1250,
+  "featured": true
  },
  {
   "src": "images/portrait-photography/dsc01413.webp",
@@ -1141,7 +1185,8 @@
   "focal": "50mm",
   "aperture": "f/5.6",
   "shutter": "1/160s",
-  "iso": 4000
+  "iso": 4000,
+  "featured": true
  },
  {
   "src": "images/portrait-photography/dsc01426.webp",
@@ -1154,7 +1199,8 @@
   "focal": "41mm",
   "aperture": "f/5.6",
   "shutter": "1/100s",
-  "iso": 2000
+  "iso": 2000,
+  "featured": true
  },
  {
   "src": "images/portrait-photography/dsc03058.webp",
@@ -1232,7 +1278,8 @@
   "focal": "30mm",
   "aperture": "f/5",
   "shutter": "1/160s",
-  "iso": 160
+  "iso": 160,
+  "featured": true
  },
  {
   "src": "images/portrait-photography/dsc09012.webp",
@@ -1258,7 +1305,8 @@
   "focal": "50mm",
   "aperture": "f/1.8",
   "shutter": "1/60s",
-  "iso": 3200
+  "iso": 3200,
+  "featured": true
  },
  {
   "src": "images/portrait-photography/img-1897.webp",
@@ -1336,7 +1384,8 @@
   "focal": "50mm",
   "aperture": "f/1.8",
   "shutter": "1/100s",
-  "iso": 640
+  "iso": 640,
+  "featured": true
  },
  {
   "src": "images/portrait-photography/img-3328.webp",
@@ -1414,7 +1463,8 @@
   "focal": "50mm",
   "aperture": "f/2",
   "shutter": "1/1600s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/portrait-photography/img-4775-3.webp",
@@ -1466,7 +1516,8 @@
   "focal": null,
   "aperture": null,
   "shutter": null,
-  "iso": null
+  "iso": null,
+  "featured": true
  },
  {
   "src": "images/product-photography/dsc00297.webp",
@@ -1479,7 +1530,8 @@
   "focal": "50mm",
   "aperture": "f/5.6",
   "shutter": "1/50s",
-  "iso": 6400
+  "iso": 6400,
+  "featured": true
  },
  {
   "src": "images/product-photography/dsc01217-hdr.webp",
@@ -1492,7 +1544,8 @@
   "focal": "36mm",
   "aperture": "f/5.6",
   "shutter": "1/125s",
-  "iso": 200
+  "iso": 200,
+  "featured": true
  },
  {
   "src": "images/product-photography/dsc01222.webp",
@@ -1505,7 +1558,8 @@
   "focal": "50mm",
   "aperture": "f/5.6",
   "shutter": "1/30s",
-  "iso": 1000
+  "iso": 1000,
+  "featured": true
  },
  {
   "src": "images/product-photography/dsc01224.webp",
@@ -1531,7 +1585,8 @@
   "focal": "38mm",
   "aperture": "f/5.6",
   "shutter": "1/100s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/product-photography/dsc01686-hdr.webp",
@@ -1583,7 +1638,8 @@
   "focal": "50mm",
   "aperture": "f/1.8",
   "shutter": "1/100s",
-  "iso": 800
+  "iso": 800,
+  "featured": true
  },
  {
   "src": "images/product-photography/img-0788.webp",
@@ -1622,7 +1678,8 @@
   "focal": "50mm",
   "aperture": "f/2.8",
   "shutter": "1/100s",
-  "iso": 1000
+  "iso": 1000,
+  "featured": true
  },
  {
   "src": "images/product-photography/img-4865.webp",
@@ -1635,7 +1692,8 @@
   "focal": "135mm",
   "aperture": "f/5.6",
   "shutter": "1/200s",
-  "iso": 1250
+  "iso": 1250,
+  "featured": true
  },
  {
   "src": "images/product-photography/img-6681.webp",
@@ -1700,7 +1758,8 @@
   "focal": "112mm",
   "aperture": "f/5.6",
   "shutter": "1/25s",
-  "iso": 6400
+  "iso": 6400,
+  "featured": true
  },
  {
   "src": "images/travel-and-street-photography/img-2445.webp",
@@ -1726,7 +1785,8 @@
   "focal": "90mm",
   "aperture": "f/16",
   "shutter": "1/1600s",
-  "iso": 1600
+  "iso": 1600,
+  "featured": true
  },
  {
   "src": "images/travel-and-street-photography/img-4555.webp",
@@ -1739,7 +1799,8 @@
   "focal": "50mm",
   "aperture": "f/1.8",
   "shutter": "1/100s",
-  "iso": 1600
+  "iso": 1600,
+  "featured": true
  },
  {
   "src": "images/travel-and-street-photography/img-5631.webp",
@@ -1752,7 +1813,8 @@
   "focal": "18mm",
   "aperture": "f/3.5",
   "shutter": "1/8000s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/travel-and-street-photography/img-6462.webp",
@@ -1778,7 +1840,8 @@
   "focal": "29mm",
   "aperture": "f/5.6",
   "shutter": "1/500s",
-  "iso": 400
+  "iso": 400,
+  "featured": true
  },
  {
   "src": "images/travel-and-street-photography/img-7555.webp",
@@ -1791,7 +1854,8 @@
   "focal": "18mm",
   "aperture": "f/3.5",
   "shutter": "1/30s",
-  "iso": 500
+  "iso": 500,
+  "featured": true
  },
  {
   "src": "images/travel-and-street-photography/img-7832.webp",
@@ -1804,7 +1868,8 @@
   "focal": "24mm",
   "aperture": "f/10",
   "shutter": "1/200s",
-  "iso": 100
+  "iso": 100,
+  "featured": true
  },
  {
   "src": "images/travel-and-street-photography/img-7844.webp",
@@ -1817,7 +1882,8 @@
   "focal": "29mm",
   "aperture": "f/4",
   "shutter": "1/200s",
-  "iso": 200
+  "iso": 200,
+  "featured": true
  },
  {
   "src": "images/travel-and-street-photography/img-7898.webp",
@@ -1830,7 +1896,8 @@
   "focal": "135mm",
   "aperture": "f/5.6",
   "shutter": "1/250s",
-  "iso": 250
+  "iso": 250,
+  "featured": true
  },
  {
   "src": "images/travel-and-street-photography/img-7900.webp",
