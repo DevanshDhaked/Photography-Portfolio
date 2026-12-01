@@ -46,6 +46,14 @@ Everything collected for the portfolio site. Source: my answers + `mtech_resume.
 - Insta360 X5 (360° camera, no photos from it in the portfolio yet)
 - Also in the EXIF data: Canon EF 50mm f/1.8 STM, used on 24 photos (not mentioned by me, confirm)
 
+### Phones (in the order I've used them)
+- iPhone 6
+- OnePlus 5T
+- OnePlus 7T
+- Samsung Galaxy A53
+- Nothing Phone (3a) Lite (current)
+- Note: not clear whether the A53 is also a current phone. Confirm.
+
 ## Editing software (my own words, plus EXIF data)
 - Adobe Lightroom (desktop): edited 134 of 141 photos, including AI Denoise ("-Enhanced-NR" files), HDR merge and panorama merge
 - Lightroom Mobile
@@ -57,6 +65,9 @@ Everything collected for the portfolio site. Source: my answers + `mtech_resume.
 - `assets/gear/`: product photos from Wikimedia Commons (free licenses, credits in `assets/gear/credits.tsv`)
   - canon-80d.jpg, canon-18-135.jpg, canon-50mm.jpg, sony-a6700.jpg (shown with the 16-50), sony-16-50.jpg, insta360-x5.jpg
   - Note: the 18-135 photo is the older non-USM version of the lens; it looks almost the same
+  - Phones: iphone-6.jpg, oneplus-5t.jpg, samsung-a53.jpg
+  - No freely licensed photo found for the OnePlus 7T or the Nothing Phone (3a) Lite. Use my own photo of the phone, or the logo only.
+- Phone brand logos in `assets/icons/`: apple.svg, oneplus.svg, samsung.svg (no Nothing logo on Simple Icons)
 - `assets/icons/`: software and brand logos from Simple Icons (credits in `assets/icons/credits.tsv`)
   - Lightroom, Photoshop, Affinity, Affinity Photo, Canva, Sony, Insta360
   - No free Snapseed logo found, so it gets a text label
