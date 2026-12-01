@@ -74,6 +74,8 @@ main { padding: calc(var(--topbar) + 24px) 16px 48px; }
 .about h1 { font-size: 2rem; letter-spacing: .02em; margin-bottom: 12px; }
 .about p { margin: 0 0 10px; max-width: 46ch; }
 .about .muted { color: var(--muted); font-size: .95rem; }
+.about-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; color: var(--muted); }
+.about-links a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
 @media (min-width: 900px) {
   .about { grid-template-columns: 1fr minmax(260px, 420px); gap: 48px; padding-top: 24px; }
   .about-text { order: 0; }
