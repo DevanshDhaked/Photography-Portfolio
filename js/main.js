@@ -108,13 +108,27 @@ async function buildGalleries() {
     section.className = 'gallery-section';
     section.id = folder;
     const note = NOTES[folder] ? `<p class="section-note">${NOTES[folder]}</p>` : '';
-    const more = all.length > shown.length
-      ? `<p class="view-all"><a href="genre.html?g=${folder}">View all (${all.length} photos) &rarr;</a></p>` : '';
-    section.innerHTML = `<h2 class="section-title">${label(folder)}</h2>${note}<div class="gallery"></div>${more}`;
-    renderGallery(section.querySelector('.gallery'), shown, folder);
+    section.innerHTML = `<h2 class="section-title">${label(folder)}</h2>${note}<div class="gallery"></div>`;
+    const gallery = section.querySelector('.gallery');
+    renderGallery(gallery, shown, folder);
+    if (all.length > shown.length) gallery.appendChild(moreTile(folder, all, shown));
     main.appendChild(section);
   }
   watchSections();
+}
+
+// Last tile in a homepage gallery: a dimmed preview of a photo not shown yet, linking to the full genre page.
+function moreTile(folder, all, shown) {
+  const a = document.createElement('a');
+  a.className = 'tile more-tile';
+  a.href = `genre.html?g=${folder}`;
+  a.style.setProperty('--r', '1');
+  a.style.setProperty('--ar', '1 / 1');
+  const preview = all.find((p) => !shown.includes(p));
+  a.innerHTML = `<img src="${preview.src.replace(/^images\//, 'images/thumbs/')}" alt="" loading="lazy" decoding="async">`
+    + `<span class="more-label"><strong>View all</strong>${all.length} photos &rarr;</span>`;
+  a.setAttribute('aria-label', `View all ${all.length} ${label(folder)} photos`);
+  return a;
 }
 
 async function buildGenrePage() {

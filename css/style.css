@@ -98,9 +98,13 @@ main { padding: calc(var(--topbar) + 24px) 16px 48px; }
 .tile img { width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: cover; opacity: 0; transition: opacity .4s ease; }
 .tile img.loaded { opacity: 1; }
 .status { color: var(--muted); }
-.view-all { margin: 12px 0 0; font-size: .88rem; }
-.view-all a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
-.view-all a:hover, .view-all a:focus-visible { color: var(--accent); }
+.more-tile { position: relative; overflow: hidden; background: #2a2a2a; cursor: pointer; }
+.more-tile img { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 1; filter: brightness(.42) blur(1px); transform: scale(1.04); transition: filter .3s ease; }
+.more-tile::before { content: ""; display: block; aspect-ratio: 1 / 1; } /* keeps the square shape in the justified row */
+.more-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #fff; font-size: .9rem; letter-spacing: .04em; text-align: center; }
+.more-label strong { font-weight: 400; font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; }
+.more-tile:hover img, .more-tile:focus-visible img { filter: brightness(.3) blur(1px); }
+.more-tile:hover, .more-tile:focus-visible { color: #fff; }
 .genre-head { margin-bottom: 22px; }
 .genre-head h1 { font-size: 1.9rem; margin: 6px 0 4px; }
 .genre-head .muted { color: var(--muted); font-size: .9rem; margin: 0; }
