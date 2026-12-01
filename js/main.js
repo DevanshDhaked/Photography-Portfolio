@@ -1,0 +1,207 @@
+// Builds the sidebar section links, the galleries (index.html) and the lightbox from images/photos.json.
+// Removing an entry from images/photos.json removes that photo from the site. Photos keep their order in that file.
+
+const SECTIONS = [
+  'portrait-photography',
+  'landscape-photography',
+  'nature-and-wildlife',
+  'travel-and-street-photography',
+  'macro-photography',
+  'night-photography',
+  'product-photography',
+  'event-photography',
+  'film-scans',
+];
+
+const SMALL_WORDS = new Set(['and', 'of', 'the', 'in']);
+const label = (slug) =>
+  slug.split('-').map((w, i) => (i && SMALL_WORDS.has(w) ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
+
+const CAMERA_NAMES = {
+  'SONY ILCE-6700': 'Sony a6700',
+  'SONY ILCE-6000': 'Sony a6000',
+  'SONY ILCE-7M3': 'Sony a7 III',
+};
+const LENS_NAMES = {
+  '24-70mm F2.8 DG DN | Art 019': 'Sigma 24-70mm F2.8 DG DN Art',
+  'E PZ 16-50mm F3.5-5.6 OSS': 'Sony E PZ 16-50mm F3.5-5.6 OSS',
+};
+
+const isIndex = document.body.dataset.page === 'index';
+
+/* ---------- Sidebar ---------- */
+const navList = document.getElementById('section-nav');
+const base = isIndex ? '' : 'index.html';
+navList.insertAdjacentHTML(
+  'beforeend',
+  SECTIONS.map((s) => `<li><a href="${base}#${s}" data-section="${s}">${label(s)}</a></li>`).join('')
+);
+
+const nav = document.getElementById('nav');
+const menuBtn = document.querySelector('.menu-btn');
+const setMenu = (open) => {
+  nav.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.textContent = open ? 'Close' : 'Menu';
+  document.body.classList.toggle('no-scroll', open);
+};
+menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+
+/* ---------- Galleries (index only) ---------- */
+if (isIndex) buildGalleries();
+
+async function buildGalleries() {
+  const main = document.getElementById('galleries');
+  let photos;
+  try {
+    photos = await (await fetch('images/photos.json')).json();
+  } catch (err) {
+    main.innerHTML = '<p class="status">Photos could not be loaded. Please refresh the page.</p>';
+    console.error(err);
+    return;
+  }
+
+  const bySection = {};
+  for (const p of photos) {
+    const folder = p.src.split('/')[1];
+    (bySection[folder] ||= []).push(p);
+  }
+  // Folders not listed in SECTIONS (except personal-pic) still show, at the end, so no photo is ever hidden.
+  const order = [...SECTIONS, ...Object.keys(bySection).filter((f) => !SECTIONS.includes(f) && f !== 'personal-pic')];
+
+  for (const folder of order) {
+    const list = bySection[folder];
+    if (!list) continue;
+    const section = document.createElement('section');
+    section.className = 'gallery-section';
+    section.id = folder;
+    section.innerHTML = `<h2 class="section-title">${label(folder)}</h2><div class="gallery"></div>`;
+    const gallery = section.querySelector('.gallery');
+    list.forEach((p, i) => gallery.appendChild(tile(p, folder, list, i)));
+    main.appendChild(section);
+  }
+  watchSections();
+}
+
+function tile(p, folder, list, index) {
+  const a = document.createElement('a');
+  a.className = 'tile';
+  a.href = p.src;
+  const r = p.width / p.height;
+  a.style.setProperty('--r', r.toFixed(4));
+  a.style.setProperty('--ar', `${p.width} / ${p.height}`);
+  const img = document.createElement('img');
+  img.src = p.src;
+  img.width = p.width;
+  img.height = p.height;
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  img.alt = p.alt || [`${label(folder)} photo`, [p.focal, p.aperture].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+  const show = () => img.classList.add('loaded');
+  img.complete ? show() : img.addEventListener('load', show, { once: true });
+  img.addEventListener('error', show, { once: true });
+  a.appendChild(img);
+  a.addEventListener('click', (e) => { e.preventDefault(); openLightbox(list, index, a); });
+  return a;
+}
+
+/* ---------- Active section highlight ---------- */
+function watchSections() {
+  const links = [...document.querySelectorAll('#section-nav a')];
+  const targets = links.map((l) => document.getElementById(l.hash.slice(1))).filter(Boolean);
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        links.forEach((l) => l.classList.toggle('active', l.hash === `#${e.target.id}`));
+      }
+    },
+    { rootMargin: '-35% 0px -60% 0px' }
+  );
+  targets.forEach((t) => io.observe(t));
+}
+
+/* ---------- Lightbox ---------- */
+const lb = document.getElementById('lightbox');
+const lbImg = lb && lb.querySelector('.lb-img');
+const lbCap = lb && lb.querySelector('.lb-cap');
+let lbList = [], lbIndex = 0, lbTrigger = null;
+
+function caption(p) {
+  const camera = p.camera && (CAMERA_NAMES[p.camera] || p.camera);
+  const lens = p.lens && (LENS_NAMES[p.lens] || p.lens);
+  return [camera, lens, p.focal, p.aperture, p.shutter, p.iso && `ISO ${p.iso}`].filter(Boolean).join(', ');
+}
+
+function show(i) {
+  lbIndex = (i + lbList.length) % lbList.length;
+  const p = lbList[lbIndex];
+  lbImg.src = p.src;
+  lbImg.alt = p.alt || `Photo ${lbIndex + 1} of ${lbList.length}`;
+  lbCap.textContent = caption(p);
+  // Preload neighbours so arrows feel instant.
+  [lbIndex - 1, lbIndex + 1].forEach((n) => { new Image().src = lbList[(n + lbList.length) % lbList.length].src; });
+}
+
+function openLightbox(list, index, trigger) {
+  lbList = list;
+  lbTrigger = trigger;
+  show(index);
+  document.body.classList.add('no-scroll');
+  lb.showModal();
+}
+
+if (lb) {
+  lb.addEventListener('close', () => {
+    document.body.classList.remove('no-scroll');
+    lbImg.removeAttribute('src');
+    if (lbTrigger) lbTrigger.focus();
+  });
+  lb.querySelector('.lb-close').addEventListener('click', () => lb.close());
+  lb.querySelector('.lb-prev').addEventListener('click', () => show(lbIndex - 1));
+  lb.querySelector('.lb-next').addEventListener('click', () => show(lbIndex + 1));
+  lb.addEventListener('click', (e) => {
+    if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close();
+  });
+  lb.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(lbIndex - 1);
+    else if (e.key === 'ArrowRight') show(lbIndex + 1);
+  });
+  let startX = null;
+  lb.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) show(lbIndex + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+}
+
+/* ---------- Gear page: photo credits from the TSV files ---------- */
+if (document.body.dataset.page === 'gear') buildCredits();
+
+async function buildCredits() {
+  const box = document.getElementById('credits-list');
+  // Hide product photos whose file is missing instead of showing a broken image.
+  document.querySelectorAll('.gear-card img, .timeline img').forEach((img) => {
+    img.addEventListener('error', () => img.remove(), { once: true });
+  });
+  const shown = new Set([...document.querySelectorAll('main img')].map((i) => i.getAttribute('src').split('/').pop()));
+  try {
+    const items = [];
+    const gear = (await (await fetch('assets/gear/credits.tsv')).text()).trim().split(/\r?\n/).slice(1);
+    for (const row of gear) {
+      const [file, source, author, license] = row.split('\t');
+      if (shown.has(file)) items.push(`<li><a href="${source}" target="_blank" rel="noopener">${file.replace(/\.\w+$/, '')}</a>: ${author || 'unknown author'}, ${license}, via Wikimedia Commons</li>`);
+    }
+    const icons = (await (await fetch('assets/icons/credits.tsv')).text()).trim().split(/\r?\n/).slice(1);
+    for (const row of icons) {
+      const [, , license] = row.split('\t');
+      items.push(`<li>Software logos: <a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a>, ${license}</li>`);
+    }
+    box.innerHTML = items.join('');
+  } catch (err) {
+    console.error(err);
+  }
+}

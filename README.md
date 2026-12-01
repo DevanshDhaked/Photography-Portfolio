@@ -1,0 +1,12 @@
+# Devansh Singh | Photography
+
+**Live site:** https://devanshdhaked.github.io/Photography-Portfolio/
+
+Static photography portfolio (plain HTML, CSS and JS, no build step).
+
+- `index.html`: About me and every gallery, in one scroll
+- `gear.html`: Gear & Software
+- `images/photos.json`: the list of photos and their camera settings. Remove an entry to remove that photo from the site.
+- `images/<folder>/`: web-size WebP copies, one folder per gallery
+
+Run locally: `python -m http.server`, then open http://localhost:8000
