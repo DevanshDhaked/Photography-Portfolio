@@ -13,6 +13,11 @@ const SECTIONS = [
   'film-scans',
 ];
 
+// Optional one-line note shown under a section heading.
+const NOTES = {
+  'film-scans': 'Scanned from Kodak colour negatives, then inverted and colour-corrected in Lightroom.',
+};
+
 const SMALL_WORDS = new Set(['and', 'of', 'the', 'in']);
 const label = (slug) =>
   slug.split('-').map((w, i) => (i && SMALL_WORDS.has(w) ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
@@ -76,7 +81,8 @@ async function buildGalleries() {
     const section = document.createElement('section');
     section.className = 'gallery-section';
     section.id = folder;
-    section.innerHTML = `<h2 class="section-title">${label(folder)}</h2><div class="gallery"></div>`;
+    const note = NOTES[folder] ? `<p class="section-note">${NOTES[folder]}</p>` : '';
+    section.innerHTML = `<h2 class="section-title">${label(folder)}</h2>${note}<div class="gallery"></div>`;
     const gallery = section.querySelector('.gallery');
     list.forEach((p, i) => gallery.appendChild(tile(p, folder, list, i)));
     main.appendChild(section);

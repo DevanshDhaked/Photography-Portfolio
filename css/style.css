@@ -89,6 +89,7 @@ main { padding: calc(var(--topbar) + 24px) 16px 48px; }
   font-variant: small-caps; text-transform: lowercase; letter-spacing: .12em;
   font-size: 1.15rem; color: var(--muted); margin-bottom: 14px;
 }
+.section-note { margin: -6px 0 14px; color: var(--muted); font-size: .9rem; max-width: 65ch; }
 .gallery { display: flex; flex-wrap: wrap; gap: var(--gap); }
 .gallery::after { content: ""; flex-grow: 999999; } /* keeps last row from stretching */
 .tile { flex: var(--r) 1 calc(var(--r) * var(--row)); background: #ececec; cursor: zoom-in; }

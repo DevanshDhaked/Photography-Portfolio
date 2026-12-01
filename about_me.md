@@ -52,7 +52,13 @@ Everything collected for the portfolio site. Source: my answers + `mtech_resume.
 - OnePlus 7T
 - Samsung Galaxy A53
 - Nothing Phone (3a) Lite (current)
-- Note: not clear whether the A53 is also a current phone. Confirm.
+- Only the Nothing Phone is current. The A53 is an old phone (confirmed).
+
+## Confirmed notes (2026-12-01)
+- Only 141 portfolio photos (+1 profile photo). That is the full set.
+- `cut arms colour improved`: a Photoshop composite edit. Show no camera data for it.
+- Film scans: I colour-corrected them from Kodak negatives in Lightroom. They show colour-correction skill, so keep them in the portfolio.
+- Portrait subjects have given permission for public use.
 
 ## Editing software (my own words, plus EXIF data)
 - Adobe Lightroom (desktop): edited 134 of 141 photos, including AI Denoise ("-Enhanced-NR" files), HDR merge and panorama merge
