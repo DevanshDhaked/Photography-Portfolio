@@ -155,24 +155,15 @@ main { padding: calc(var(--topbar) + 24px) 16px 48px; }
 .page-intro { max-width: 60ch; margin-bottom: 40px; }
 .page-intro h1 { font-size: 2rem; margin-bottom: 8px; }
 .gear-block { margin-bottom: 48px; max-width: 1000px; }
-.gear-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
-.gear-card { background: #fff; border: 1px solid var(--line); padding: 16px; }
-.gear-card img { width: 100%; height: 130px; object-fit: contain; margin-bottom: 12px; }
-.gear-card h3 { font-size: 1rem; font-weight: 400; }
-.gear-card p { margin: 4px 0 0; color: var(--muted); font-size: .88rem; }
-.tag { display: inline-block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-top: 6px; }
-.timeline { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--line); }
-.timeline li { display: flex; align-items: center; gap: 14px; padding: 8px 0 8px 18px; position: relative; }
-.timeline li::before { content: ""; position: absolute; left: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
-.timeline img { width: 44px; height: 60px; object-fit: contain; }
+.gear-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.gear-list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.gear-list strong { font-weight: 400; }
+.gear-list span { color: var(--muted); font-size: .9rem; }
+.gear-list .tag { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .software { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; padding: 0; margin: 0; }
 .software li { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); padding: 10px 14px; }
 .software img { width: 22px; height: 22px; }
 .text-logo { width: 22px; height: 22px; display: grid; place-items: center; font-size: .75rem; font-weight: 500; border: 1px solid var(--text); border-radius: 4px; }
-.workflow { max-width: 65ch; }
-.credits { font-size: .75rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; max-width: 1000px; }
-.credits ul { padding-left: 18px; margin: 6px 0 0; }
-.credits a { text-decoration: underline; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

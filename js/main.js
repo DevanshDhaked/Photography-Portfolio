@@ -274,31 +274,3 @@ if (lb) {
     startX = null;
   });
 }
-
-/* ---------- Gear page: photo credits from the TSV files ---------- */
-if (document.body.dataset.page === 'gear') buildCredits();
-
-async function buildCredits() {
-  const box = document.getElementById('credits-list');
-  // Hide product photos whose file is missing instead of showing a broken image.
-  document.querySelectorAll('.gear-card img, .timeline img').forEach((img) => {
-    img.addEventListener('error', () => img.remove(), { once: true });
-  });
-  const shown = new Set([...document.querySelectorAll('main img')].map((i) => i.getAttribute('src').split('/').pop()));
-  try {
-    const items = [];
-    const gear = (await (await fetch('assets/gear/credits.tsv')).text()).trim().split(/\r?\n/).slice(1);
-    for (const row of gear) {
-      const [file, source, author, license] = row.split('\t');
-      if (shown.has(file)) items.push(`<li><a href="${source}" target="_blank" rel="noopener">${file.replace(/\.\w+$/, '')}</a>: ${author || 'unknown author'}, ${license}, via Wikimedia Commons</li>`);
-    }
-    const icons = (await (await fetch('assets/icons/credits.tsv')).text()).trim().split(/\r?\n/).slice(1);
-    for (const row of icons) {
-      const [, , license] = row.split('\t');
-      items.push(`<li>Software logos: <a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a>, ${license}</li>`);
-    }
-    box.innerHTML = items.join('');
-  } catch (err) {
-    console.error(err);
-  }
-}
