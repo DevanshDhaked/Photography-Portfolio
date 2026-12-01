@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devanshdhaked.github.io/Photography-Portfolio/sitemap.xml

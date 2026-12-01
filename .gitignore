@@ -3,3 +3,9 @@ images for portfolio/
 
 # Resume has phone number
 mtech_resume.pdf
+
+# PDF build intermediates
+build/
+
+# Private notes (not published on the site)
+about_me.md

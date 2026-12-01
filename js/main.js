@@ -53,6 +53,20 @@ const setMenu = (open) => {
 menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 
+/* ---------- Back to top (shows after one screen of scrolling) ---------- */
+const toTop = document.querySelector('.to-top');
+if (toTop) {
+  const onScroll = () => toTop.classList.toggle('show', scrollY > innerHeight);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener('click', (e) => {
+    e.preventDefault();
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    history.replaceState(null, '', location.pathname);
+  });
+}
+
 /* ---------- Galleries (index only) ---------- */
 if (isIndex) buildGalleries();
 
@@ -133,7 +147,8 @@ function watchSections() {
 /* ---------- Lightbox ---------- */
 const lb = document.getElementById('lightbox');
 const lbImg = lb && lb.querySelector('.lb-img');
-const lbCap = lb && lb.querySelector('.lb-cap');
+const lbMeta = lb && lb.querySelector('.lb-meta');
+const lbExif = lb && lb.querySelector('.lb-exif');
 let lbList = [], lbIndex = 0, lbTrigger = null;
 
 function caption(p) {
@@ -147,7 +162,10 @@ function show(i) {
   const p = lbList[lbIndex];
   lbImg.src = p.src;
   lbImg.alt = p.alt || `Photo ${lbIndex + 1} of ${lbList.length}`;
-  lbCap.textContent = caption(p);
+  // Optional "title" in photos.json (a known place or occasion) shows first; leave it out when unknown.
+  const meta = [p.title, label(p.src.split('/')[1]), `${lbIndex + 1} / ${lbList.length}`].filter(Boolean).join(' · ');
+  lbMeta.textContent = meta;
+  lbExif.textContent = caption(p);
   // Preload neighbours so arrows feel instant.
   [lbIndex - 1, lbIndex + 1].forEach((n) => { new Image().src = lbList[(n + lbList.length) % lbList.length].src; });
 }
@@ -169,7 +187,9 @@ if (lb) {
   lb.querySelector('.lb-close').addEventListener('click', () => lb.close());
   lb.querySelector('.lb-prev').addEventListener('click', () => show(lbIndex - 1));
   lb.querySelector('.lb-next').addEventListener('click', () => show(lbIndex + 1));
+  let swipedAt = 0;
   lb.addEventListener('click', (e) => {
+    if (Date.now() - swipedAt < 500) return; // the tap that ends a swipe is not a "click outside"
     if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close();
   });
   lb.addEventListener('keydown', (e) => {
@@ -181,7 +201,7 @@ if (lb) {
   lb.addEventListener('touchend', (e) => {
     if (startX === null) return;
     const dx = e.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) > 50) show(lbIndex + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 50) { show(lbIndex + (dx < 0 ? 1 : -1)); swipedAt = Date.now(); }
     startX = null;
   });
 }

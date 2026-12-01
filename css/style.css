@@ -103,12 +103,31 @@ main { padding: calc(var(--topbar) + 24px) 16px 48px; }
 .lightbox {
   border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; max-width: none; max-height: none;
   background: rgba(12, 12, 12, .96); color: #eee;
+  touch-action: pan-y pinch-zoom; overscroll-behavior: contain; /* our swipe handler owns horizontal swipes, not browser back/forward */
 }
 .lightbox::backdrop { background: rgba(12, 12, 12, .96); }
 .lightbox[open] { animation: fade .25s ease; display: flex; align-items: center; justify-content: center; }
 .lb-stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 56px 16px 20px; }
 .lb-img { max-width: 100%; max-height: calc(100vh - 120px); width: auto; height: auto; object-fit: contain; }
-.lb-cap { margin-top: 12px; font-size: .82rem; color: #bbb; text-align: center; min-height: 1.3em; }
+.lb-cap { margin-top: 12px; font-size: .82rem; color: #bbb; text-align: center; min-height: 1.3em; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; }
+.lb-meta { color: #eee; letter-spacing: .04em; }
+
+/* ---------- Footer and back-to-top ---------- */
+.site-footer {
+  display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center;
+  margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
+  font-size: .82rem; color: var(--muted);
+}
+.site-footer span { margin-left: auto; }
+@media (max-width: 600px) { .site-footer { padding-right: 56px; } .site-footer span { margin-left: 0; width: 100%; } }
+.lb-btn:focus-visible { outline: 1px solid rgba(255, 255, 255, .45); outline-offset: -8px; }
+.to-top {
+  position: fixed; right: 16px; bottom: 16px; z-index: 15; width: 40px; height: 40px;
+  display: grid; place-items: center; border-radius: 50%; font-size: 1.1rem;
+  background: rgba(250, 250, 250, .92); border: 1px solid var(--line); color: var(--text);
+  opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s;
+}
+.to-top.show { opacity: 1; visibility: visible; }
 .lb-btn {
   position: absolute; z-index: 2; background: none; border: 0; color: #ddd; cursor: pointer;
   font: 300 2.4rem/1 system-ui, sans-serif; padding: 12px 16px;
