@@ -162,8 +162,7 @@ main { padding: calc(var(--topbar) + 24px) 16px 48px; }
 .gear-list .tag { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .software { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; padding: 0; margin: 0; }
 .software li { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); padding: 10px 14px; }
-.software img { width: 22px; height: 22px; }
-.text-logo { width: 22px; height: 22px; display: grid; place-items: center; font-size: .75rem; font-weight: 500; border: 1px solid var(--text); border-radius: 4px; }
+.software img { width: 26px; height: 26px; object-fit: contain; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
