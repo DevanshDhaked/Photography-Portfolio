@@ -164,6 +164,22 @@ main { padding: calc(var(--topbar) + 24px) 16px 48px; }
 .software li { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); padding: 10px 14px; }
 .software img { width: 26px; height: 26px; object-fit: contain; }
 
+/* ---------- Sidebar themes ----------
+   Each theme only re-sets the colour variables inside .sidebar, so the sidebar, the mobile menu
+   (.nav lives inside .sidebar) and their links/dividers follow it; the photo area keeps the root colours.
+   "white" is the default and needs no rule. Keep the chosen theme, delete the others. */
+html[data-sb] .sidebar            { color: var(--text); } /* body colour is inherited already resolved, so re-set it here */
+html[data-sb="warm"] .sidebar     { --bg: #f4f1ec; --text: #1f1b16; --muted: #5c554c; --accent: #84643f; --line: #e0d9cd; }
+html[data-sb="grey"] .sidebar     { --bg: #ececec; --text: #161616; --muted: #555555; --accent: #7a5c3a; --line: #d4d4d4; }
+html[data-sb="charcoal"] .sidebar { --bg: #1c1c1c; --text: #f2f2f2; --muted: #a9a9a9; --accent: #d2b48c; --line: #343434; }
+html[data-sb="navy"] .sidebar     { --bg: #14213d; --text: #f4f4f4; --muted: #aab4c8; --accent: #c9a96e; --line: #2a3a5e; }
+
+/* TEMPORARY: sidebar theme switcher dots (see js/main.js). Delete this block once a theme is chosen. */
+.theme-dots { position: fixed; left: 12px; bottom: 12px; z-index: 30; display: flex; gap: 6px; padding: 6px; border-radius: 20px; background: rgba(255, 255, 255, .9); border: 1px solid #d0d0d0; }
+.theme-dots button { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #999; padding: 0; cursor: pointer; }
+.theme-dots button[aria-pressed="true"] { outline: 2px solid #161616; outline-offset: 2px; }
+/* END TEMPORARY */
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
