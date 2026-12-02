@@ -36,33 +36,6 @@ const LENS_NAMES = {
 
 const isIndex = document.body.dataset.page === 'index';
 
-/* ---------- TEMPORARY: sidebar theme switcher ----------
-   Themes live in css/style.css (html[data-sb="..."]). ?theme=<name> in the URL picks one and remembers it,
-   the dots bottom-left switch instantly, and the choice is kept in localStorage.
-   To remove: keep the chosen theme as the default in CSS, then delete this block and the TEMPORARY CSS block. */
-{
-  const THEMES = { white: '#fafafa', warm: '#f4f1ec', grey: '#ececec', charcoal: '#1c1c1c', navy: '#14213d' };
-  const apply = (name) => {
-    if (!(name in THEMES)) return;
-    if (name === 'white') delete document.documentElement.dataset.sb;
-    else document.documentElement.dataset.sb = name;
-    try { localStorage.setItem('sidebarTheme', name); } catch (e) { /* private mode: still switches, just not remembered */ }
-    document.querySelectorAll('.theme-dots button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === name));
-  };
-  let saved = null;
-  try { saved = localStorage.getItem('sidebarTheme'); } catch (e) {}
-  const dots = document.createElement('div');
-  dots.className = 'theme-dots';
-  dots.setAttribute('aria-label', 'Sidebar theme (temporary)');
-  dots.innerHTML = Object.entries(THEMES)
-    .map(([t, c]) => `<button type="button" data-t="${t}" title="${t}" aria-label="${t} sidebar" style="background:${c}"></button>`)
-    .join('');
-  dots.addEventListener('click', (e) => e.target.dataset.t && apply(e.target.dataset.t));
-  document.body.append(dots);
-  apply(new URLSearchParams(location.search).get('theme') || saved || 'white');
-}
-/* ---------- END TEMPORARY ---------- */
-
 /* ---------- Sidebar ---------- */
 const navList = document.getElementById('section-nav');
 const base = isIndex ? '' : 'index.html';
