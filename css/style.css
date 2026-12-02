@@ -46,7 +46,7 @@ h1, h2, h3 { font-weight: 300; margin: 0; }
 .nav-sections a.active { color: var(--text); font-weight: 400; }
 .nav-sections a.active::before { content: "— "; color: var(--accent); }
 .nav-links { margin-top: 28px !important; padding-top: 18px !important; border-top: 1px solid var(--line) !important; }
-.nav-links a { font-size: .9rem; color: var(--muted); word-break: break-all; }
+.nav-links a { font-size: .9rem; color: var(--muted); overflow-wrap: anywhere; } /* the email breaks after the @ (<wbr>) if it does not fit */
 .nav-links a.current { color: var(--text); font-weight: 400; }
 
 main { padding: calc(var(--topbar) + 24px) 16px 48px; }
@@ -56,7 +56,7 @@ main { padding: calc(var(--topbar) + 24px) 16px 48px; }
   .sidebar {
     inset: 0 auto 0 0; width: var(--sidebar); height: auto;
     flex-direction: column; align-items: flex-start; justify-content: flex-start;
-    padding: 40px 28px; border-bottom: 0; border-right: 1px solid var(--line);
+    padding: 40px 24px; border-bottom: 0; border-right: 1px solid var(--line);
   }
   .menu-btn { display: none; }
   .nav { display: block; position: static; padding: 36px 0 0; background: none; overflow: visible; }
