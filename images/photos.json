@@ -3625,15 +3625,6 @@
     "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
   },
   {
-    "src": "images/cults3d-product-photos/profile.webp",
-    "genre": "cults3d product photos",
-    "original": "cut-arms-colour-improved.webp",
-    "width": 2560,
-    "height": 2560,
-    "alt": "My Cults3D profile picture: three cut-off arms covering my face and neck",
-    "featured": true
-  },
-  {
     "src": "images/cults3d-product-photos/cults3d-01.webp",
     "genre": "cults3d product photos",
     "original": "01.webp",
@@ -3747,7 +3738,8 @@
     "original": "14.webp",
     "width": 1600,
     "height": 1600,
-    "alt": "Blue 3D-printed perpetual calendar with red ring markers"
+    "alt": "Blue 3D-printed perpetual calendar with red ring markers",
+    "featured": true
   },
   {
     "src": "images/cults3d-product-photos/cults3d-15.webp",
