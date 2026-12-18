@@ -1,5 +1,6 @@
 # Full-size originals (2 GB) stay local; web copies live in images/
 images for portfolio/
+images/comparing-pics/*.[jJ][pP]*[gG]
 
 # Resume has phone number
 mtech_resume.pdf

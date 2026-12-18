@@ -137,10 +137,10 @@ function addCompare(main, folder) {
   section.id = folder;
   section.innerHTML = `<h2 class="section-title">${label(folder)}</h2><p class="section-note">${NOTES[folder]}</p>
     <div class="compare">
-      <img src="images/dsc08171-edited.webp" ${size} alt="Four skateboarders at a skatepark, edited photo">
+      <img src="images/comparing-pics/dsc08171-edited.webp" ${size} alt="Four skateboarders at a skatepark, edited photo">
       <span class="compare-tag">Edited</span>
       <div class="compare-original">
-        <img src="images/dsc08171-original.webp" ${size} alt="The same photo, unedited">
+        <img src="images/comparing-pics/dsc08171-original.webp" ${size} alt="The same photo, unedited">
         <span class="compare-tag">Original</span>
       </div>
       <span class="compare-bar"></span>

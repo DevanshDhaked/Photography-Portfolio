@@ -10,7 +10,7 @@ HEIGHT, MAX_WIDTH, QUALITY = 640, 1920, 75  # 280px rows on 2x screens need ~560
 
 made = 0
 for src in glob.glob("images/*/*.webp"):
-    if src.replace("\\", "/").startswith("images/thumbs/"):
+    if src.replace("\\", "/").startswith(("images/thumbs/", "images/comparing-pics/")):
         continue
     out = os.path.join("images", "thumbs", os.path.relpath(src, "images"))
     if os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(src):
