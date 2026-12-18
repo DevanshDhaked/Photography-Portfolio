@@ -15,9 +15,9 @@ const SECTIONS = [
   'film-scans',
 ];
 
-// Projects on projects.html: photo folder -> project title. Add a line here to add a project.
+// Projects on projects.html: photo folder -> page title and short sidebar name. Add a line here to add a project.
 const PROJECTS = {
-  'brochure-portraits': 'Class of 2027 Brochure',
+  'brochure-portraits': { title: 'Class of 2027 Brochure', nav: 'Brochure' },
 };
 
 // Optional one-line note shown under a section heading (may contain HTML).
@@ -28,7 +28,7 @@ const NOTES = {
 
 const SMALL_WORDS = new Set(['and', 'of', 'the', 'in']);
 const label = (slug) =>
-  PROJECTS[slug] || slug.split('-').map((w, i) => (i && SMALL_WORDS.has(w) ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
+  PROJECTS[slug]?.title || slug.split('-').map((w, i) => (i && SMALL_WORDS.has(w) ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
 
 const CAMERA_NAMES = {
   'SONY ILCE-6700': 'Sony a6700',
@@ -49,6 +49,10 @@ navList.insertAdjacentHTML(
   'beforeend',
   SECTIONS.map((s) => `<li><a href="${base}#${s}" data-section="${s}">${label(s)}</a></li>`).join('')
 );
+// Each project, indented under the "Projects" link.
+document.querySelector('.nav a[href="projects.html"]').insertAdjacentHTML('afterend',
+  `<ul class="nav-sub">${Object.entries(PROJECTS).map(([f, p]) =>
+    `<li><a href="projects.html#${f}" data-section="${f}">${p.nav}</a></li>`).join('')}</ul>`);
 
 const nav = document.getElementById('nav');
 const menuBtn = document.querySelector('.menu-btn');
@@ -99,6 +103,27 @@ function renderGallery(gallery, list, folder) {
   list.forEach((p, i) => gallery.appendChild(tile(p, folder, list, i)));
 }
 
+// Heading, note, featured photos and a "View all" tile for one folder (homepage and projects page).
+function addSection(main, folder, all, titleClass) {
+  const featured = all.filter((p) => p.featured);
+  const shown = featured.length ? featured : all;
+  const section = document.createElement('section');
+  section.className = 'gallery-section';
+  section.id = folder;
+  const note = NOTES[folder] ? `<p class="section-note">${NOTES[folder]}</p>` : '';
+  section.innerHTML = `<h2 class="${titleClass}">${label(folder)}</h2>${note}<div class="gallery"></div>`;
+  const gallery = section.querySelector('.gallery');
+  renderGallery(gallery, shown, folder);
+  if (all.length > shown.length) {
+    const preview = all.find((p) => !shown.includes(p));
+    const more = navTile(`genre.html?g=${folder}`, preview, '+ View all', `${all.length} photos &rarr;`,
+      `View all ${all.length} ${label(folder)} photos`);
+    more.addEventListener('click', () => sessionStorage.setItem('homeScroll', String(scrollY))); // resume point
+    gallery.appendChild(more);
+  }
+  main.appendChild(section);
+}
+
 async function buildGalleries() {
   const main = document.getElementById('galleries');
   const bySection = await loadPhotos(main);
@@ -109,23 +134,7 @@ async function buildGalleries() {
   for (const folder of order) {
     const all = bySection[folder];
     if (!all) continue;
-    const featured = all.filter((p) => p.featured);
-    const shown = featured.length ? featured : all;
-    const section = document.createElement('section');
-    section.className = 'gallery-section';
-    section.id = folder;
-    const note = NOTES[folder] ? `<p class="section-note">${NOTES[folder]}</p>` : '';
-    section.innerHTML = `<h2 class="section-title">${label(folder)}</h2>${note}<div class="gallery"></div>`;
-    const gallery = section.querySelector('.gallery');
-    renderGallery(gallery, shown, folder);
-    if (all.length > shown.length) {
-      const preview = all.find((p) => !shown.includes(p));
-      const more = navTile(`genre.html?g=${folder}`, preview, 'View all', `${all.length} photos &rarr;`,
-        `View all ${all.length} ${label(folder)} photos`);
-      more.addEventListener('click', () => sessionStorage.setItem('homeScroll', String(scrollY))); // resume point
-      gallery.appendChild(more);
-    }
-    main.appendChild(section);
+    addSection(main, folder, all, 'section-title');
   }
   restoreScroll();
   watchSections();
@@ -160,13 +169,9 @@ async function buildProjects() {
   const bySection = await loadPhotos(main);
   if (!bySection) return;
   for (const folder of Object.keys(PROJECTS)) {
-    const section = document.createElement('section');
-    section.className = 'gallery-section';
-    section.id = folder;
-    section.innerHTML = `<h2 class="project-title">${label(folder)}</h2><p class="section-note">${NOTES[folder] || ''}</p><div class="gallery"></div>`;
-    renderGallery(section.querySelector('.gallery'), bySection[folder] || [], folder);
-    main.appendChild(section);
+    if (bySection[folder]) addSection(main, folder, bySection[folder], 'project-title');
   }
+  restoreScroll();
 }
 
 async function buildGenrePage() {
@@ -174,7 +179,6 @@ async function buildGenrePage() {
   const bySection = await loadPhotos(box);
   if (!bySection) return;
   const folder = new URLSearchParams(location.search).get('g');
-  if (folder in PROJECTS) return location.replace('projects.html'); // projects have their own page
   const list = folder !== 'personal-pic' && bySection[folder];
   if (!list) {
     box.innerHTML = '<p class="status">This gallery does not exist. <a href="index.html">Back to the portfolio</a>.</p>';
@@ -185,14 +189,19 @@ async function buildGenrePage() {
   document.getElementById('genre-title').textContent = name;
   document.getElementById('genre-count').textContent = `${list.length} photos`;
   document.getElementById('genre-note').innerHTML = NOTES[folder] || '';
-  document.querySelector('.back-link').href = `index.html#${folder}`;
+  const isProject = folder in PROJECTS;
+  const home = `${isProject ? 'projects' : 'index'}.html#${folder}`;
+  const backText = `Back to ${isProject ? 'projects' : 'portfolio'}`;
+  const back = document.querySelector('.back-link');
+  back.href = home;
+  back.innerHTML = `&larr; ${backText}`;
   const canonical = document.querySelector('link[rel=canonical]');
   canonical.href = new URL(`genre.html?g=${folder}`, canonical.href).href;
-  document.querySelectorAll('#section-nav a').forEach((a) => a.classList.toggle('active', a.dataset.section === folder));
+  document.querySelectorAll('.nav a[data-section]').forEach((a) => a.classList.toggle('active', a.dataset.section === folder));
   renderGallery(box, list, folder);
   const preview = list.find((p) => p.featured) || list[0];
-  box.appendChild(navTile(`index.html#${folder}`, preview, 'Back to portfolio', '&larr; where you left off',
-    'Back to the portfolio, where you left off'));
+  box.appendChild(navTile(home, preview, backText, '&larr; where you left off',
+    `${backText}, where you left off`));
 }
 
 function tile(p, folder, list, index) {

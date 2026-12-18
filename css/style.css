@@ -47,7 +47,9 @@ h1, h2, h3 { font-weight: 300; margin: 0; }
 .nav-sections a.active::before { content: "— "; color: var(--accent); }
 .nav-links { margin-top: 28px !important; padding-top: 18px !important; border-top: 1px solid var(--line) !important; }
 .nav-links a { font-size: .9rem; color: var(--muted); overflow-wrap: anywhere; } /* the email breaks after the @ (<wbr>) if it does not fit */
-.nav-links a.current { color: var(--text); font-weight: 400; }
+.nav .nav-sub { margin: 6px 0 0; padding-left: 14px; }
+.nav-sub a::before { content: "- "; }
+.nav-sub a.active, .nav-links a.current { color: var(--text); font-weight: 400; }
 
 main { padding: calc(var(--topbar) + 24px) 16px 48px; }
 
