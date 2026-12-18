@@ -12,7 +12,6 @@ const SECTIONS = [
   'night-photography',
   'product-photography',
   'event-photography',
-  'before-and-after', // drag slider, not a photo folder (see addCompare)
   'film-scans',
 ];
 
@@ -22,11 +21,20 @@ const PROJECTS = {
   'cults3d-product-photos': { title: 'Cults3D Product Photos', nav: 'Cults3D' },
 };
 
+// Sliders on before-after.html, in order. Each needs <file>-original.webp and <file>-edited.webp in images/comparing-pics/,
+// same size and lined up. "tall" is for portrait photos; two in a row sit side by side.
+const COMPARE = [
+  { file: 'dsc08171', alt: 'Four skateboarders at a skatepark' },
+  { file: 'dsc03283', alt: 'Domed stone tomb behind a tree', tall: true },
+  { file: 'dsc03357', alt: 'Green dome rising above trees', tall: true },
+  { file: 'dsc03362', alt: 'White domed building under a cloudy sky' },
+  { file: 'dsc03249', alt: 'Stone building on a hilltop in front of a large cloud' },
+];
+
 // Optional one-line note shown under a section heading (may contain HTML).
 const NOTES = {
   'brochure-portraits': 'I photographed, colour-graded and edited the portraits and group photos for the Class of 2027 brochure of the M.Tech in Product Design &amp; Management, IIIT Hyderabad. <a href="https://drive.google.com/file/d/1DD0JFZetesNr4TX-wydBR9-LIlzb6bLq/view?usp=sharing" target="_blank" rel="noopener">Open the brochure (PDF)</a>',
   'cults3d-product-photos': 'I designed, 3D-printed and photographed these models for my shop on Cults3D. <a href="https://cults3d.com/en/users/devanshdhaked/3d-models" target="_blank" rel="noopener">See all my models on Cults3D</a>',
-  'before-and-after': 'Drag the bar to compare the photo straight from the camera with my Lightroom edit. The original is cropped to match.',
   'film-scans': 'Scanned from Kodak colour negatives, then inverted and colour-corrected in Lightroom.',
 };
 
@@ -87,6 +95,7 @@ if (toTop) {
 if (isIndex) buildGalleries();
 if (document.body.dataset.page === 'genre') buildGenrePage();
 if (document.body.dataset.page === 'projects') buildProjects();
+if (document.body.dataset.page === 'compare') COMPARE.forEach((c) => addCompare(document.getElementById('compare'), c));
 
 // Loads photos.json grouped by folder, or shows an error in `box` and returns null.
 async function loadPhotos(box) {
@@ -130,23 +139,18 @@ function addSection(main, folder, all, titleClass) {
 
 // Original and edited versions of one photo, stacked, with a bar to drag between them.
 // The range input is for keyboard and screen readers; mouse and touch are handled on the whole photo.
-function addCompare(main, folder) {
-  const size = 'width="2000" height="1333" loading="lazy" decoding="async"';
-  const section = document.createElement('section');
-  section.className = 'gallery-section';
-  section.id = folder;
-  section.innerHTML = `<h2 class="section-title">${label(folder)}</h2><p class="section-note">${NOTES[folder]}</p>
-    <div class="compare">
-      <img src="images/comparing-pics/dsc08171-edited.webp" ${size} alt="Four skateboarders at a skatepark, edited photo">
-      <span class="compare-tag">Edited</span>
-      <div class="compare-original">
-        <img src="images/comparing-pics/dsc08171-original.webp" ${size} alt="The same photo, unedited">
-        <span class="compare-tag">Original</span>
-      </div>
-      <span class="compare-bar"></span>
-      <input type="range" min="0" max="100" value="50" aria-label="Percentage of the original photo shown">
-    </div>`;
-  const box = section.querySelector('.compare');
+function addCompare(main, { file, alt, tall }) {
+  const size = `${tall ? 'width="1333" height="2000"' : 'width="2000" height="1333"'} loading="lazy" decoding="async"`;
+  const box = document.createElement('div');
+  box.className = tall ? 'compare tall' : 'compare';
+  box.innerHTML = `<img src="images/comparing-pics/${file}-edited.webp" ${size} alt="${alt}, edited photo">
+    <span class="compare-tag">Edited</span>
+    <div class="compare-original">
+      <img src="images/comparing-pics/${file}-original.webp" ${size} alt="The same photo, unedited">
+      <span class="compare-tag">Original</span>
+    </div>
+    <span class="compare-bar"></span>
+    <input type="range" min="0" max="100" value="50" aria-label="${alt}: percentage of the original photo shown">`;
   const range = box.querySelector('input');
   const update = () => box.style.setProperty('--pos', `${range.value}%`);
   const drag = (e) => {
@@ -169,7 +173,7 @@ function addCompare(main, folder) {
     drag(e);
   });
   box.addEventListener('pointermove', (e) => { if (box.hasPointerCapture(e.pointerId)) drag(e); });
-  main.appendChild(section);
+  main.appendChild(box);
 }
 
 async function buildGalleries() {
@@ -180,7 +184,6 @@ async function buildGalleries() {
   const order = [...SECTIONS, ...Object.keys(bySection).filter((f) => !SECTIONS.includes(f) && !(f in PROJECTS) && f !== 'personal-pic')];
 
   for (const folder of order) {
-    if (folder === 'before-and-after') { addCompare(main, folder); continue; }
     const all = bySection[folder];
     if (!all) continue;
     addSection(main, folder, all, 'section-title');
