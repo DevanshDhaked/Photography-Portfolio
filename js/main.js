@@ -4,8 +4,8 @@
 // genre.html?g=<folder> shows every photo of that genre.
 
 const SECTIONS = [
+  'projects',
   'portrait-photography',
-  'brochure-portraits',
   'landscape-photography',
   'nature-and-wildlife',
   'travel-and-street-photography',
@@ -16,6 +16,11 @@ const SECTIONS = [
   'film-scans',
 ];
 
+// Projects shown inside the "Projects" section: photo folder -> project title. Add a line here to add a project.
+const PROJECTS = {
+  'brochure-portraits': 'Class of 2027 Brochure',
+};
+
 // Optional one-line note shown under a section heading (may contain HTML).
 const NOTES = {
   'brochure-portraits': 'I photographed, colour-graded and edited the portraits and group photos for the Class of 2027 brochure of the M.Tech in Product Design &amp; Management, IIIT Hyderabad. <a href="https://drive.google.com/file/d/1DD0JFZetesNr4TX-wydBR9-LIlzb6bLq/view?usp=sharing" target="_blank" rel="noopener">Open the brochure (PDF)</a>',
@@ -24,7 +29,7 @@ const NOTES = {
 
 const SMALL_WORDS = new Set(['and', 'of', 'the', 'in']);
 const label = (slug) =>
-  slug.split('-').map((w, i) => (i && SMALL_WORDS.has(w) ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
+  PROJECTS[slug] || slug.split('-').map((w, i) => (i && SMALL_WORDS.has(w) ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
 
 const CAMERA_NAMES = {
   'SONY ILCE-6700': 'Sony a6700',
@@ -99,7 +104,13 @@ async function buildGalleries() {
   const bySection = await loadPhotos(main);
   if (!bySection) return;
   // Folders not listed in SECTIONS (except personal-pic) still show, at the end, so no photo is ever hidden.
-  const order = [...SECTIONS, ...Object.keys(bySection).filter((f) => !SECTIONS.includes(f) && f !== 'personal-pic')];
+  const known = [...Object.keys(PROJECTS), ...SECTIONS];
+  const order = [...known, ...Object.keys(bySection).filter((f) => !known.includes(f) && f !== 'personal-pic')];
+  const projects = document.createElement('section');
+  projects.id = 'projects';
+  projects.className = 'gallery-section';
+  projects.innerHTML = '<h2 class="section-title">Projects</h2>';
+  main.appendChild(projects);
 
   for (const folder of order) {
     const all = bySection[folder];
@@ -107,10 +118,12 @@ async function buildGalleries() {
     const featured = all.filter((p) => p.featured);
     const shown = featured.length ? featured : all;
     const section = document.createElement('section');
-    section.className = 'gallery-section';
+    const isProject = folder in PROJECTS;
+    section.className = isProject ? 'project' : 'gallery-section';
     section.id = folder;
     const note = NOTES[folder] ? `<p class="section-note">${NOTES[folder]}</p>` : '';
-    section.innerHTML = `<h2 class="section-title">${label(folder)}</h2>${note}<div class="gallery"></div>`;
+    const title = isProject ? `<h3 class="project-title">${label(folder)}</h3>` : `<h2 class="section-title">${label(folder)}</h2>`;
+    section.innerHTML = `${title}${note}<div class="gallery"></div>`;
     const gallery = section.querySelector('.gallery');
     renderGallery(gallery, shown, folder);
     if (all.length > shown.length) {
@@ -120,7 +133,7 @@ async function buildGalleries() {
       more.addEventListener('click', () => sessionStorage.setItem('homeScroll', String(scrollY))); // resume point
       gallery.appendChild(more);
     }
-    main.appendChild(section);
+    (isProject ? projects : main).appendChild(section);
   }
   restoreScroll();
   watchSections();
@@ -168,7 +181,7 @@ async function buildGenrePage() {
   document.querySelector('.back-link').href = `index.html#${folder}`;
   const canonical = document.querySelector('link[rel=canonical]');
   canonical.href = new URL(`genre.html?g=${folder}`, canonical.href).href;
-  document.querySelectorAll('#section-nav a').forEach((a) => a.classList.toggle('active', a.dataset.section === folder));
+  document.querySelectorAll('#section-nav a').forEach((a) => a.classList.toggle('active', a.dataset.section === (folder in PROJECTS ? 'projects' : folder)));
   renderGallery(box, list, folder);
   const preview = list.find((p) => p.featured) || list[0];
   box.appendChild(navTile(`index.html#${folder}`, preview, 'Back to portfolio', '&larr; where you left off',

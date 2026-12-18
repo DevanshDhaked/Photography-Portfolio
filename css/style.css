@@ -91,6 +91,9 @@ main { padding: calc(var(--topbar) + 24px) 16px 48px; }
   font-variant: small-caps; text-transform: lowercase; letter-spacing: .12em;
   font-size: 1.15rem; color: var(--muted); margin-bottom: 14px;
 }
+.project { scroll-margin-top: calc(var(--topbar) + 16px); }
+.project + .project { margin-top: 40px; }
+.project-title { font-size: 1.4rem; margin-bottom: 14px; }
 .section-note { margin: -6px 0 14px; color: var(--muted); font-size: .9rem; max-width: 65ch; }
 .section-note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .section-note a:hover, .section-note a:focus-visible { color: var(--accent); }
