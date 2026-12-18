@@ -3306,5 +3306,322 @@
     "width": 2560,
     "height": 1416,
     "camera": "OnePlus 7T"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-page-01.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 1810,
+    "height": 2560,
+    "alt": "Front cover with a group photo of students, Class of 2027 brochure",
+    "featured": true
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-page-08.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 1810,
+    "height": 2560,
+    "alt": "Student Profiles page with a group photo of four students, Class of 2027 brochure",
+    "featured": true
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-page-25.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 1810,
+    "height": 2560,
+    "alt": "Profile page with a photo of students working together on a sofa, Class of 2027 brochure",
+    "featured": true
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-page-26.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 1810,
+    "height": 2560,
+    "alt": "Page with a photo of four students talking in a sunlit corridor, Class of 2027 brochure",
+    "featured": true
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-page-27.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 1810,
+    "height": 2560,
+    "alt": "Contact page with a group photo of students sitting on steps, Class of 2027 brochure",
+    "featured": true
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-01.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-02.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure",
+    "featured": true
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-03.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-04.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure",
+    "featured": true
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-05.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-06.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure",
+    "featured": true
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-07.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-08.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-09.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure",
+    "title": "My own portrait, colour-graded and edited by me"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-10.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure",
+    "featured": true
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-11.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure",
+    "featured": true
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-12.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-13.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-14.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-15.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-16.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-17.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-18.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 1590,
+    "height": 1987,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-19.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure",
+    "featured": true
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-20.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-21.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-22.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 1266,
+    "height": 1583,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure",
+    "featured": true
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-23.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-24.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-25.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-26.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-27.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-28.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-29.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 1863,
+    "height": 2329,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-30.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-31.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-32.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 1024,
+    "height": 1280,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
+  },
+  {
+    "src": "images/brochure-portraits/brochure-2027-33.webp",
+    "genre": "brochure portraits",
+    "original": "Brochure_batch2027.pdf",
+    "width": 2048,
+    "height": 2560,
+    "alt": "Student portrait against a red brick wall, Class of 2027 brochure"
   }
 ]

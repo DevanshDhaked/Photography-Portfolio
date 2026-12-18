@@ -5,6 +5,7 @@
 
 const SECTIONS = [
   'portrait-photography',
+  'brochure-portraits',
   'landscape-photography',
   'nature-and-wildlife',
   'travel-and-street-photography',
@@ -15,8 +16,9 @@ const SECTIONS = [
   'film-scans',
 ];
 
-// Optional one-line note shown under a section heading.
+// Optional one-line note shown under a section heading (may contain HTML).
 const NOTES = {
+  'brochure-portraits': 'I photographed, colour-graded and edited the portraits and group photos for the Class of 2027 brochure of the M.Tech in Product Design &amp; Management, IIIT Hyderabad. <a href="https://drive.google.com/file/d/1DD0JFZetesNr4TX-wydBR9-LIlzb6bLq/view?usp=sharing" target="_blank" rel="noopener">Open the brochure (PDF)</a>',
   'film-scans': 'Scanned from Kodak colour negatives, then inverted and colour-corrected in Lightroom.',
 };
 
@@ -162,7 +164,7 @@ async function buildGenrePage() {
   document.title = `${name} | Devansh Singh | Photography`;
   document.getElementById('genre-title').textContent = name;
   document.getElementById('genre-count').textContent = `${list.length} photos`;
-  document.getElementById('genre-note').textContent = NOTES[folder] || '';
+  document.getElementById('genre-note').innerHTML = NOTES[folder] || '';
   document.querySelector('.back-link').href = `index.html#${folder}`;
   const canonical = document.querySelector('link[rel=canonical]');
   canonical.href = new URL(`genre.html?g=${folder}`, canonical.href).href;
