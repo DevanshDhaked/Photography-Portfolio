@@ -12,6 +12,7 @@ const SECTIONS = [
   'night-photography',
   'product-photography',
   'event-photography',
+  'before-and-after', // drag slider, not a photo folder (see addCompare)
   'film-scans',
 ];
 
@@ -25,6 +26,7 @@ const PROJECTS = {
 const NOTES = {
   'brochure-portraits': 'I photographed, colour-graded and edited the portraits and group photos for the Class of 2027 brochure of the M.Tech in Product Design &amp; Management, IIIT Hyderabad. <a href="https://drive.google.com/file/d/1DD0JFZetesNr4TX-wydBR9-LIlzb6bLq/view?usp=sharing" target="_blank" rel="noopener">Open the brochure (PDF)</a>',
   'cults3d-product-photos': 'I designed, 3D-printed and photographed these models for my shop on Cults3D. <a href="https://cults3d.com/en/users/devanshdhaked/3d-models" target="_blank" rel="noopener">See all my models on Cults3D</a>',
+  'before-and-after': 'Drag the bar to compare the photo straight from the camera with my Lightroom edit. The original is cropped to match.',
   'film-scans': 'Scanned from Kodak colour negatives, then inverted and colour-corrected in Lightroom.',
 };
 
@@ -126,6 +128,50 @@ function addSection(main, folder, all, titleClass) {
   main.appendChild(section);
 }
 
+// Original and edited versions of one photo, stacked, with a bar to drag between them.
+// The range input is for keyboard and screen readers; mouse and touch are handled on the whole photo.
+function addCompare(main, folder) {
+  const size = 'width="2000" height="1333" loading="lazy" decoding="async"';
+  const section = document.createElement('section');
+  section.className = 'gallery-section';
+  section.id = folder;
+  section.innerHTML = `<h2 class="section-title">${label(folder)}</h2><p class="section-note">${NOTES[folder]}</p>
+    <div class="compare">
+      <img src="images/dsc08171-edited.webp" ${size} alt="Four skateboarders at a skatepark, edited photo">
+      <span class="compare-tag">Edited</span>
+      <div class="compare-original">
+        <img src="images/dsc08171-original.webp" ${size} alt="The same photo, unedited">
+        <span class="compare-tag">Original</span>
+      </div>
+      <span class="compare-bar"></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Percentage of the original photo shown">
+    </div>`;
+  const box = section.querySelector('.compare');
+  const range = box.querySelector('input');
+  const update = () => box.style.setProperty('--pos', `${range.value}%`);
+  const drag = (e) => {
+    const r = box.getBoundingClientRect();
+    range.value = ((e.clientX - r.left) / r.width) * 100;
+    update();
+  };
+  range.step = 'any'; // smooth dragging
+  range.addEventListener('keydown', (e) => {
+    const move = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[e.key];
+    if (!move) return;
+    e.preventDefault();
+    range.value = Number(range.value) + move;
+    update();
+  });
+  range.addEventListener('input', update);
+  box.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    box.setPointerCapture(e.pointerId);
+    drag(e);
+  });
+  box.addEventListener('pointermove', (e) => { if (box.hasPointerCapture(e.pointerId)) drag(e); });
+  main.appendChild(section);
+}
+
 async function buildGalleries() {
   const main = document.getElementById('galleries');
   const bySection = await loadPhotos(main);
@@ -134,6 +180,7 @@ async function buildGalleries() {
   const order = [...SECTIONS, ...Object.keys(bySection).filter((f) => !SECTIONS.includes(f) && !(f in PROJECTS) && f !== 'personal-pic')];
 
   for (const folder of order) {
+    if (folder === 'before-and-after') { addCompare(main, folder); continue; }
     const all = bySection[folder];
     if (!all) continue;
     addSection(main, folder, all, 'section-title');
