@@ -4,7 +4,6 @@
 // genre.html?g=<folder> shows every photo of that genre.
 
 const SECTIONS = [
-  'projects',
   'portrait-photography',
   'landscape-photography',
   'nature-and-wildlife',
@@ -16,7 +15,7 @@ const SECTIONS = [
   'film-scans',
 ];
 
-// Projects shown inside the "Projects" section: photo folder -> project title. Add a line here to add a project.
+// Projects on projects.html: photo folder -> project title. Add a line here to add a project.
 const PROJECTS = {
   'brochure-portraits': 'Class of 2027 Brochure',
 };
@@ -79,6 +78,7 @@ if (toTop) {
 /* ---------- Galleries ---------- */
 if (isIndex) buildGalleries();
 if (document.body.dataset.page === 'genre') buildGenrePage();
+if (document.body.dataset.page === 'projects') buildProjects();
 
 // Loads photos.json grouped by folder, or shows an error in `box` and returns null.
 async function loadPhotos(box) {
@@ -103,14 +103,8 @@ async function buildGalleries() {
   const main = document.getElementById('galleries');
   const bySection = await loadPhotos(main);
   if (!bySection) return;
-  // Folders not listed in SECTIONS (except personal-pic) still show, at the end, so no photo is ever hidden.
-  const known = [...Object.keys(PROJECTS), ...SECTIONS];
-  const order = [...known, ...Object.keys(bySection).filter((f) => !known.includes(f) && f !== 'personal-pic')];
-  const projects = document.createElement('section');
-  projects.id = 'projects';
-  projects.className = 'gallery-section';
-  projects.innerHTML = '<h2 class="section-title">Projects</h2>';
-  main.appendChild(projects);
+  // Folders not listed in SECTIONS (except personal-pic and projects) still show, at the end, so no photo is ever hidden.
+  const order = [...SECTIONS, ...Object.keys(bySection).filter((f) => !SECTIONS.includes(f) && !(f in PROJECTS) && f !== 'personal-pic')];
 
   for (const folder of order) {
     const all = bySection[folder];
@@ -118,12 +112,10 @@ async function buildGalleries() {
     const featured = all.filter((p) => p.featured);
     const shown = featured.length ? featured : all;
     const section = document.createElement('section');
-    const isProject = folder in PROJECTS;
-    section.className = isProject ? 'project' : 'gallery-section';
+    section.className = 'gallery-section';
     section.id = folder;
     const note = NOTES[folder] ? `<p class="section-note">${NOTES[folder]}</p>` : '';
-    const title = isProject ? `<h3 class="project-title">${label(folder)}</h3>` : `<h2 class="section-title">${label(folder)}</h2>`;
-    section.innerHTML = `${title}${note}<div class="gallery"></div>`;
+    section.innerHTML = `<h2 class="section-title">${label(folder)}</h2>${note}<div class="gallery"></div>`;
     const gallery = section.querySelector('.gallery');
     renderGallery(gallery, shown, folder);
     if (all.length > shown.length) {
@@ -133,7 +125,7 @@ async function buildGalleries() {
       more.addEventListener('click', () => sessionStorage.setItem('homeScroll', String(scrollY))); // resume point
       gallery.appendChild(more);
     }
-    (isProject ? projects : main).appendChild(section);
+    main.appendChild(section);
   }
   restoreScroll();
   watchSections();
@@ -163,11 +155,26 @@ function navTile(href, preview, title, sub, aria) {
   return a;
 }
 
+async function buildProjects() {
+  const main = document.getElementById('projects');
+  const bySection = await loadPhotos(main);
+  if (!bySection) return;
+  for (const folder of Object.keys(PROJECTS)) {
+    const section = document.createElement('section');
+    section.className = 'gallery-section';
+    section.id = folder;
+    section.innerHTML = `<h2 class="project-title">${label(folder)}</h2><p class="section-note">${NOTES[folder] || ''}</p><div class="gallery"></div>`;
+    renderGallery(section.querySelector('.gallery'), bySection[folder] || [], folder);
+    main.appendChild(section);
+  }
+}
+
 async function buildGenrePage() {
   const box = document.getElementById('genre-gallery');
   const bySection = await loadPhotos(box);
   if (!bySection) return;
   const folder = new URLSearchParams(location.search).get('g');
+  if (folder in PROJECTS) return location.replace('projects.html'); // projects have their own page
   const list = folder !== 'personal-pic' && bySection[folder];
   if (!list) {
     box.innerHTML = '<p class="status">This gallery does not exist. <a href="index.html">Back to the portfolio</a>.</p>';
@@ -181,7 +188,7 @@ async function buildGenrePage() {
   document.querySelector('.back-link').href = `index.html#${folder}`;
   const canonical = document.querySelector('link[rel=canonical]');
   canonical.href = new URL(`genre.html?g=${folder}`, canonical.href).href;
-  document.querySelectorAll('#section-nav a').forEach((a) => a.classList.toggle('active', a.dataset.section === (folder in PROJECTS ? 'projects' : folder)));
+  document.querySelectorAll('#section-nav a').forEach((a) => a.classList.toggle('active', a.dataset.section === folder));
   renderGallery(box, list, folder);
   const preview = list.find((p) => p.featured) || list[0];
   box.appendChild(navTile(`index.html#${folder}`, preview, 'Back to portfolio', '&larr; where you left off',

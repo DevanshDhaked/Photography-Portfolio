@@ -5,6 +5,7 @@
 Static photography portfolio (plain HTML, CSS and JS, no build step).
 
 - `index.html`: About me and every gallery, in one scroll
+- `projects.html`: Projects (listed in `PROJECTS` in `js/main.js`)
 - `gear.html`: Gear & Software
 - `images/photos.json`: the list of photos and their camera settings. Remove an entry to remove that photo from the site.
 - `images/<folder>/`: web-size WebP copies, one folder per gallery
