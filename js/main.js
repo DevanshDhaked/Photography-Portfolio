@@ -18,11 +18,13 @@ const SECTIONS = [
 // Projects on projects.html: photo folder -> page title and short sidebar name. Add a line here to add a project.
 const PROJECTS = {
   'brochure-portraits': { title: 'Class of 2027 Brochure', nav: 'Brochure' },
+  'cults3d-product-photos': { title: 'Cults3D Product Photos', nav: 'Cults3D' },
 };
 
 // Optional one-line note shown under a section heading (may contain HTML).
 const NOTES = {
   'brochure-portraits': 'I photographed, colour-graded and edited the portraits and group photos for the Class of 2027 brochure of the M.Tech in Product Design &amp; Management, IIIT Hyderabad. <a href="https://drive.google.com/file/d/1DD0JFZetesNr4TX-wydBR9-LIlzb6bLq/view?usp=sharing" target="_blank" rel="noopener">Open the brochure (PDF)</a>',
+  'cults3d-product-photos': 'I designed, 3D-printed and photographed these models for my shop on Cults3D. <a href="https://cults3d.com/en/users/devanshdhaked/3d-models" target="_blank" rel="noopener">See all my models on Cults3D</a>',
   'film-scans': 'Scanned from Kodak colour negatives, then inverted and colour-corrected in Lightroom.',
 };
 
