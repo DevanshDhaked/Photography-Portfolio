@@ -23,11 +23,13 @@ const PROJECTS = {
 
 // Sliders on before-after.html, in order. Each needs <file>-original.webp and <file>-edited.webp in images/comparing-pics/,
 // same size and lined up. Wide (3:2) unless "shape" says
-// "tall" (2:3, two in a row sit side by side) or "square".
+// "tall" (2:3, two in a row sit side by side), "portrait" (4:5) or "square".
 const COMPARE = [
   { file: 'dsc08171', alt: 'Four skateboarders at a skatepark' },
+  { file: 'dsc05041', alt: 'Three stunt riders on motorcycles with their back wheels in the air' },
   { file: 'dsc04754', alt: 'Glowing Red Rhino sign on a building at night' },
   { file: 'dsc04697', alt: 'Friends around a restaurant table at night', shape: 'square' },
+  { file: 'dsc03525', alt: 'Red roses', shape: 'portrait' },
   { file: 'dsc03283', alt: 'Domed stone tomb behind a tree', shape: 'tall' },
   { file: 'dsc03357', alt: 'Green dome rising above trees', shape: 'tall' },
   { file: 'dsc03362', alt: 'White domed building under a cloudy sky' },
@@ -143,7 +145,7 @@ function addSection(main, folder, all, titleClass) {
 // Original and edited versions of one photo, stacked, with a bar to drag between them.
 // The range input is for keyboard and screen readers; mouse and touch are handled on the whole photo.
 function addCompare(main, { file, alt, shape = 'wide' }) {
-  const [w, h] = { wide: [2000, 1333], tall: [1333, 2000], square: [1500, 1500] }[shape];
+  const [w, h] = { wide: [2000, 1333], tall: [1333, 2000], portrait: [1600, 2000], square: [1500, 1500] }[shape];
   const size = `width="${w}" height="${h}" loading="lazy" decoding="async"`;
   const box = document.createElement('div');
   box.className = `compare ${shape}`;
