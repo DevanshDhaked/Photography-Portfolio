@@ -166,7 +166,7 @@ main { padding: calc(var(--topbar) + 24px) 16px 48px; }
 .gear-list strong { font-weight: 400; }
 .gear-list span { color: var(--muted); font-size: .9rem; }
 .gear-list .tag { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-/* Photo/video count bars, scale fixed at 0-11,000 */
+/* Photo/video count bars, scale 0 to --max (11,000 default; phones set 5,000) */
 .gear-list.has-usage { border-top: 0; }
 .has-usage li { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; align-items: center; }
 .gear-name { display: flex; flex-direction: column; gap: 2px; }
@@ -176,7 +176,7 @@ main { padding: calc(var(--topbar) + 24px) 16px 48px; }
 .usage-row .num { text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
 .track { position: relative; height: 8px; background: var(--line); }
 .track::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px dashed var(--muted); }
-.track i { display: block; height: 100%; width: calc(var(--n) * 1% / 110); background: var(--accent); }
+.track i { display: block; height: 100%; width: calc(var(--n) * 100% / var(--max, 11000)); background: var(--accent); }
 .usage-row.videos .track i { background: var(--muted); }
 .has-usage li.usage-axis { padding: 0 0 6px; }
 .axis { position: relative; height: 1.2em; }
