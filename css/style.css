@@ -118,9 +118,10 @@ main { padding: calc(var(--topbar) + 24px) 16px 48px; }
 .back-link { font-size: .88rem; color: var(--muted); }
 
 /* ---------- Before and after slider ---------- */
-.compare-list { display: flex; flex-wrap: wrap; gap: 24px 16px; max-width: 880px; padding-bottom: 48px; }
+[data-page="compare"] .genre-head, .compare-list { max-width: 880px; margin-inline: auto; }
+.compare-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 16px; padding-bottom: 48px; }
 .compare { --pos: 50%; position: relative; width: 100%; overflow: hidden; background: #ececec; cursor: ew-resize; user-select: none; -webkit-user-select: none; touch-action: pan-y pinch-zoom; }
-@media (min-width: 601px) { .compare.tall { width: calc(50% - 8px); } }
+@media (min-width: 601px) { .compare.tall { width: calc(50% - 8px); } .compare.square { width: 650px; } }
 .compare img { width: 100%; height: auto; pointer-events: none; }
 .compare-original { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
 .compare-tag { position: absolute; top: 12px; right: 12px; padding: 3px 10px; background: rgba(12, 12, 12, .65); color: #fff; font-size: .78rem; letter-spacing: .04em; }

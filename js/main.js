@@ -22,11 +22,14 @@ const PROJECTS = {
 };
 
 // Sliders on before-after.html, in order. Each needs <file>-original.webp and <file>-edited.webp in images/comparing-pics/,
-// same size and lined up. "tall" is for portrait photos; two in a row sit side by side.
+// same size and lined up. Wide (3:2) unless "shape" says
+// "tall" (2:3, two in a row sit side by side) or "square".
 const COMPARE = [
   { file: 'dsc08171', alt: 'Four skateboarders at a skatepark' },
-  { file: 'dsc03283', alt: 'Domed stone tomb behind a tree', tall: true },
-  { file: 'dsc03357', alt: 'Green dome rising above trees', tall: true },
+  { file: 'dsc04754', alt: 'Glowing Red Rhino sign on a building at night' },
+  { file: 'dsc04697', alt: 'Friends around a restaurant table at night', shape: 'square' },
+  { file: 'dsc03283', alt: 'Domed stone tomb behind a tree', shape: 'tall' },
+  { file: 'dsc03357', alt: 'Green dome rising above trees', shape: 'tall' },
   { file: 'dsc03362', alt: 'White domed building under a cloudy sky' },
   { file: 'dsc03249', alt: 'Stone building on a hilltop in front of a large cloud' },
 ];
@@ -139,10 +142,11 @@ function addSection(main, folder, all, titleClass) {
 
 // Original and edited versions of one photo, stacked, with a bar to drag between them.
 // The range input is for keyboard and screen readers; mouse and touch are handled on the whole photo.
-function addCompare(main, { file, alt, tall }) {
-  const size = `${tall ? 'width="1333" height="2000"' : 'width="2000" height="1333"'} loading="lazy" decoding="async"`;
+function addCompare(main, { file, alt, shape = 'wide' }) {
+  const [w, h] = { wide: [2000, 1333], tall: [1333, 2000], square: [1500, 1500] }[shape];
+  const size = `width="${w}" height="${h}" loading="lazy" decoding="async"`;
   const box = document.createElement('div');
-  box.className = tall ? 'compare tall' : 'compare';
+  box.className = `compare ${shape}`;
   box.innerHTML = `<img src="images/comparing-pics/${file}-edited.webp" ${size} alt="${alt}, edited photo">
     <span class="compare-tag">Edited</span>
     <div class="compare-original">
